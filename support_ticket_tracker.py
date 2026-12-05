@@ -12,7 +12,9 @@ TICKETS = {}
 logger = logging.getLogger(__name__)
 
 
-def create_ticket(title, description, reporter, priority="medium", category="general"):
+def create_ticket(
+    title, description, reporter, priority="medium", category="general"
+):
     """Create a ticket, store it in TICKETS and return it.
 
     Returns None when no title is given.
@@ -36,7 +38,7 @@ def create_ticket(title, description, reporter, priority="medium", category="gen
 
 
 def assign_ticket(ticket_id, agent, notify=False):
-    """Assign an agent to a ticket. Return True, or False if id is unknown."""
+    """Assign an agent to a ticket; return False if the id is unknown."""
     if ticket_id not in TICKETS:
         return False
     TICKETS[ticket_id]["assignee"] = agent
@@ -46,7 +48,7 @@ def assign_ticket(ticket_id, agent, notify=False):
 
 
 def update_status(ticket_id, status):
-    """Update a ticket's status. Return the ticket, or None if id is unknown."""
+    """Update a ticket's status; return None if the id is unknown."""
     if ticket_id not in TICKETS:
         return None
     TICKETS[ticket_id]["status"] = status
@@ -105,8 +107,12 @@ def is_open(ticket_id):
 def main():
     """Run a short demonstration of the tracker."""
     logging.basicConfig(level=logging.INFO)
-    create_ticket("Cannot sign in", "Password reset link fails", "alex@example.com")
-    create_ticket("Billing question", "Charged twice", "lee@example.com", "high")
+    create_ticket(
+        "Cannot sign in", "Password reset link fails", "alex@example.com"
+    )
+    create_ticket(
+        "Billing question", "Charged twice", "lee@example.com", "high"
+    )
     assign_ticket("1", "agent-01", notify=True)
     update_status("1", "in_progress")
     print_ticket_report()
